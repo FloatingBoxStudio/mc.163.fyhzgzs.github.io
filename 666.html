@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="AIGC" content='{"Label":"1","ContentProducer":"001191110000802100433B10002","ProduceID":"382179887871220_1797744669_12490253fc62bf44046dbbc977aa723a","ReservedCode1":"0cf970e3eca872510f87c932064d556c19727834d9be0de1801b28c9b3b3fc00","ContentPropagator":"001191110000802100433B10002","PropagateID":"382179887871220_1797744669_12490253fc62bf44046dbbc977aa723a","ReservedCode2":"0cf970e3eca872510f87c932064d556c19727834d9be0de1801b28c9b3b3fc00"}'>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>MC 模组 AI 工坊</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#0d1117;color:#e6edf3;font-size:15px;line-height:1.55}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:#e6edf3;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 12px;width:100%;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#3fb950}
+label{display:block;font-size:13px;color:#8b949e;margin:10px 0 4px}
+.btn{border:1px solid #30363d;background:#21262d;color:#e6edf3;border-radius:10px;padding:10px 14px;font-weight:600}
+.btn.primary{background:#238636;border-color:#2ea043;color:#fff;width:100%;padding:12px;font-size:16px}
+.btn.primary:active{background:#2ea043}
+.btn.small{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn.danger{background:#3d1418;border-color:#8b2c33;color:#ff9a9a}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:16px;margin:12px 0}
+#authView{display:flex;flex-direction:column;justify-content:center;padding:24px;max-width:460px;margin:0 auto;min-height:100dvh}
+.brand{text-align:center;margin-bottom:8px}
+.brand .logo{font-size:44px;line-height:1}
+.brand h1{font-size:22px;margin:8px 0 4px}
+.brand .sub{color:#8b949e;font-size:13px;margin:0}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;padding:9px;border-radius:10px;border:1px solid #30363d;background:transparent;color:#8b949e}
+.tab.active{background:#238636;border-color:#2ea043;color:#fff;font-weight:700}
+.msg{min-height:20px;font-size:13px;margin-top:10px;color:#ff9a9a;white-space:pre-wrap}
+.msg.ok{color:#7ee787}
+.captchaBox{display:flex;gap:8px;align-items:center;margin-top:6px}
+.captchaBox canvas{border-radius:8px;border:1px solid #30363d;flex:0 0 auto;background:#0d1117}
+.captchaBox input{flex:1;min-width:0}
+.link{display:block;text-align:center;color:#58a6ff;font-size:13px;margin-top:16px;text-decoration:none;cursor:pointer}
+#appView{display:flex;flex-direction:column;height:100dvh}
+header{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:#161b22;border-bottom:1px solid #30363d;flex-shrink:0}
+.hleft{display:flex;align-items:center;gap:6px;font-size:15px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#3fb950;display:inline-block}
+.hright{display:flex;align-items:center;gap:5px;font-size:12px}
+.hright .pill{background:#21262d;border:1px solid #30363d;border-radius:999px;padding:3px 9px;white-space:nowrap}
+#chatList{flex:1;overflow-y:auto;padding:14px 12px 8px;-webkit-overflow-scrolling:touch}
+.m{max-width:92%;margin:0 0 14px;padding:10px 12px;border-radius:14px;word-break:break-word}
+.m.user{margin-left:auto;background:#1f6feb33;border:1px solid #1f6feb66;border-bottom-right-radius:4px}
+.m.ai{background:#161b22;border:1px solid #30363d;border-bottom-left-radius:4px}
+.m .who{font-size:11px;color:#8b949e;margin-bottom:4px}
+.m pre{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:10px;overflow-x:auto;font-size:12.5px;line-height:1.45;margin:8px 0;white-space:pre;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.m code{background:#21262d;border-radius:4px;padding:1px 5px;font-size:13px;font-family:ui-monospace,Consolas,monospace}
+.m pre code{background:transparent;padding:0}
+.cost{font-size:11px;color:#8b949e;margin-top:6px}
+.filebox{margin-top:8px;border-top:1px dashed #30363d;padding-top:8px}
+.fileitem{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:4px 0;color:#7ee787;font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+.fileitem span:last-child{color:#6e7681;white-space:nowrap}
+.fileacts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.typing{color:#8b949e;font-size:13px;padding:6px 2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 12px 0;flex-shrink:0}
+.chip{display:flex;align-items:center;gap:4px;background:#21262d;border:1px solid #30363d;border-radius:999px;padding:3px 10px;font-size:12px;max-width:100%}
+.chip b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+.chip i{cursor:pointer;font-style:normal;color:#ff7b72;font-weight:700}
+.composer{flex-shrink:0;border-top:1px solid #30363d;background:#0d1117;padding:8px 12px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.composer textarea{resize:none;max-height:120px;min-height:42px;font-size:15px}
+.tools{display:flex;gap:8px;margin-top:6px;align-items:center}
+.tools .tool{width:40px;height:40px;padding:0;font-size:18px;border-radius:10px;border:1px solid #30363d;background:#161b22;flex-shrink:0}
+.tools .send{margin-left:auto;background:#238636;border:1px solid #2ea043;color:#fff;border-radius:10px;padding:9px 22px;font-weight:700;font-size:15px}
+.overlay{position:fixed;inset:0;background:#0d1117;z-index:50;overflow-y:auto;padding:14px;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.ovhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ovhead h2{font-size:18px;margin:0}
+.sec{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:14px;margin:12px 0}
+.sec h3{font-size:15px;margin:0 0 8px;color:#7ee787}
+.row{display:flex;gap:8px;align-items:center}
+.row > *{flex:1}
+.row .btn{flex:0 0 auto}
+.kv{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;gap:8px}
+.kv span:first-child{color:#8b949e;white-space:nowrap}
+.kv span:last-child{word-break:break-all;text-align:right}
+.hint{font-size:12px;color:#6e7681;margin-top:6px}
+.adminrow{display:flex;gap:6px;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px solid #21262d}
+.adminrow > div:first-child{flex:1;min-width:0;word-break:break-all}
+textarea.prompt{min-height:200px;font-size:13px;font-family:ui-monospace,Consolas,monospace;line-height:1.5}
+.list{max-height:320px;overflow-y:auto}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#21262d;border:1px solid #30363d;color:#e6edf3;padding:10px 18px;border-radius:999px;font-size:14px;z-index:99;max-width:90vw;text-align:center;box-shadow:0 6px 24px #0008}
+#blockView{position:fixed;inset:0;background:#0d1117;z-index:80;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+
+<!-- ============ 登录 / 注册 ============ -->
+<div id="authView">
+  <div class="brand">
+    <div class="logo">⛏️</div>
+    <h1>MC 模组 AI 工坊</h1>
+    <p class="sub">Java 版 · 基岩版 · AI 写模组 · 打包下载 · 签到领积分</p>
+  </div>
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" id="tabLogin">登录</button>
+      <button class="tab" id="tabReg">注册</button>
+    </div>
+    <div id="loginForm">
+      <label>账号（用户名或邮箱）</label>
+      <input id="lgAccount" autocomplete="username" placeholder="用户名 / 邮箱">
+      <label>密码</label>
+      <input id="lgPass" type="password" autocomplete="current-password" placeholder="密码">
+      <label>人机验证：算一算图中算式</label>
+      <div class="captchaBox">
+        <canvas id="capLogin" width="170" height="52" title="点击刷新"></canvas>
+        <input id="lgCap" inputmode="numeric" placeholder="答案" maxlength="4">
+      </div>
+      <button class="btn primary" id="btnLogin" style="margin-top:14px">登录</button>
+    </div>
+    <div id="regForm" class="hidden">
+      <label>用户名（可留空，留空自动生成；不能与他人重复）</label>
+      <input id="rgUser" placeholder="随便填，可留空">
+      <label>邮箱（可留空，填了不能与他人重复）</label>
+      <input id="rgEmail" placeholder="可留空">
+      <label>密码（至少 6 位）</label>
+      <input id="rgPass" type="password" placeholder="密码">
+      <label>人机验证：算一算图中算式</label>
+      <div class="captchaBox">
+        <canvas id="capReg" width="170" height="52" title="点击刷新"></canvas>
+        <input id="rgCap" inputmode="numeric" placeholder="答案" maxlength="4">
+      </div>
+      <button class="btn primary" id="btnRegister" style="margin-top:14px">注册</button>
+    </div>
+    <div class="msg" id="authMsg"></div>
+  </div>
+  <div class="hint" style="text-align:center">数据保存在你当前浏览器（localStorage），退出登录不会丢；换设备/清缓存会丢，可在后台导出备份。</div>
+  <a class="link" id="toAdmin">管理后台（输入密码进入）</a>
+</div>
+
+<!-- ============ 主界面 ============ -->
+<div id="appView" class="hidden">
+  <header>
+    <div class="hleft"><span class="dot"></span><b>MC 模组 AI</b></div>
+    <div class="hright">
+      <span class="pill" id="hPoints">积分 0</span>
+      <span class="pill" id="hStreak">连续 0 天</span>
+      <button class="btn small" id="btnSettings">设置</button>
+    </div>
+  </header>
+  <main id="chatList"></main>
+  <div id="chips" class="chips hidden"></div>
+  <div class="composer">
+    <textarea id="input" rows="1" placeholder="描述你要做的模组，例如：帮我做一个基岩版会飞回来的飞盘…"></textarea>
+    <div class="tools">
+      <button class="tool" id="btnLink" title="添加链接">🔗</button>
+      <button class="tool" id="btnImg" title="上传图片">🖼️</button>
+      <button class="tool" id="btnVid" title="上传视频">🎬</button>
+      <input type="file" id="fileImg" accept="image/*" multiple hidden>
+      <input type="file" id="fileVid" accept="video/*" multiple hidden>
+      <button class="send" id="btnSend">发送</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 设置 ============ -->
+<div id="settingsView" class="overlay hidden">
+  <div class="ovhead"><h2>设置</h2><button class="btn small" id="btnCloseSettings">关闭</button></div>
+  <div class="sec">
+    <h3>账号</h3>
+    <div class="kv"><span>用户名</span><span id="stUser">-</span></div>
+    <div class="kv"><span>邮箱</span><span id="stEmail">-</span></div>
+    <div class="kv"><span>积分</span><span id="stPoints">0</span></div>
+    <div class="kv"><span>连续签到</span><span id="stStreak">0 天</span></div>
+    <div class="kv"><span>无限积分</span><span id="stUnlimited">未解锁</span></div>
+    <div class="hint">连续签到 15 天额外奖励 100 积分；连续签到 30 天解锁无限积分（AI 不再扣积分）。断签会重新计算连续天数。</div>
+  </div>
+  <div class="sec">
+    <h3>每日签到</h3>
+    <div class="hint" id="stCheckinHint">每天签到 +20 积分。AI 做模组按输出大小扣积分：每 1000 字符 1 积分（最少 1 积分）。</div>
+    <button class="btn" id="btnCheckin" style="margin-top:8px;width:100%">签到</button>
+  </div>
+  <div class="sec">
+    <h3>其他</h3>
+    <button class="btn" id="btnLogout" style="width:100%;margin-bottom:8px">退出登录</button>
+    <label>注销账号（输入密码确认，注销后数据不可恢复）</label>
+    <div class="row">
+      <input id="delPass" type="password" placeholder="输入密码确认注销">
+      <button class="btn danger" id="btnDelete">注销账号</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 管理后台 ============ -->
+<div id="adminView" class="overlay hidden">
+  <div class="ovhead"><h2>管理后台</h2><button class="btn small" id="btnAdminBack">返回</button></div>
+  <div id="adminLogin" class="sec">
+    <h3>输入管理密码</h3>
+    <div class="row">
+      <input id="admPass" type="password" placeholder="管理密码">
+      <button class="btn primary" id="btnAdmLogin" style="width:auto">进入</button>
+    </div>
+    <div class="msg" id="admMsg"></div>
+  </div>
+  <div id="adminPanel" class="hidden">
+    <div class="sec">
+      <h3>用户列表（本机数据） <button class="btn small" id="btnRefreshUsers" style="float:right">刷新</button></h3>
+      <div class="list" id="admUsers"><div class="hint">加载中…</div></div>
+      <div class="hint">无限积分账号：用户名 666 / 邮箱 adman666@163.com（普通用户，不是管理员）。</div>
+    </div>
+    <div class="sec">
+      <h3>AI 提示词（防止 AI 犯错，可随时修改）</h3>
+      <textarea id="admPrompt" class="prompt"></textarea>
+      <button class="btn primary" id="btnSavePrompt" style="margin-top:8px">保存提示词</button>
+    </div>
+    <div class="sec">
+      <h3>积分参数</h3>
+      <label>每日签到积分</label><input id="admCheckin" type="number" min="0">
+      <label>AI 消耗：每多少字符扣 1 积分</label><input id="admChars" type="number" min="100">
+      <label>连续签到奖励积分（第 15 天起每满 15 天）</label><input id="admBonus" type="number" min="0">
+      <label>连续签到多少天解锁无限积分</label><input id="admInfDays" type="number" min="1">
+      <button class="btn primary" id="btnSaveParams" style="margin-top:10px">保存参数</button>
+      <div class="msg" id="admParamsMsg"></div>
+    </div>
+    <div class="sec">
+      <h3>AI 接口设置</h3>
+      <label>AI 接口地址（需允许浏览器跨域；tokenrouter 直连会被拒 403，请填 Cloudflare Worker 代理地址）</label>
+      <input id="admAiBase" placeholder="https://你的worker.workers.dev/chat">
+      <label>模型名（区分大小写）</label><input id="admAiModel" placeholder="moonshotai/kimi-k3">
+      <label>API Key</label><input id="admAiKey" type="password" placeholder="留空表示不修改">
+      <label>视觉模型接口（选填，用于识别图片，OpenAI 兼容）</label><input id="admVisBase" placeholder="https://...">
+      <label>视觉模型名</label><input id="admVisModel" placeholder="例如 qwen-vl-plus">
+      <label>视觉模型 Key</label><input id="admVisKey" type="password" placeholder="留空表示不修改">
+      <button class="btn primary" id="btnSaveAi" style="margin-top:10px">保存 AI 设置</button>
+      <div class="hint">Cloudflare Worker 代理代码见随附的说明文档，免费部署后把地址填到上面第一行。</div>
+    </div>
+    <div class="sec">
+      <h3>维护模式</h3>
+      <div class="row" style="margin-top:8px">
+        <select id="admMaintOn"><option value="0">关闭（正常使用）</option><option value="1">开启维护</option></select>
+      </div>
+      <label>维护公告</label><input id="admMaintMsg" placeholder="系统维护中，请稍后再试">
+      <button class="btn primary" id="btnMaint" style="margin-top:10px">保存维护设置</button>
+      <div class="hint">静态网站没有服务器，维护模式只对当前这台设备的浏览器生效。</div>
+    </div>
+    <div class="sec">
+      <h3>修改管理密码</h3>
+      <label>新密码（至少 8 位）</label><input id="admNewPw" type="password">
+      <button class="btn primary" id="btnChangePw" style="margin-top:8px">修改管理密码</button>
+    </div>
+    <div class="sec">
+      <h3>数据备份（换设备/清缓存前请导出）</h3>
+      <div class="row">
+        <button class="btn" id="btnExport">导出数据 JSON</button>
+        <button class="btn" id="btnImport">导入数据 JSON</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 维护遮罩 ============ -->
+<div id="blockView" class="hidden">
+  <div style="font-size:48px;line-height:1">⛏️</div>
+  <h2 style="margin:10px 0 4px">系统维护中</h2>
+  <p id="blockText" style="color:#8b949e;max-width:420px"></p>
+  <button class="btn primary" id="btnBlockReload" style="max-width:320px">刷新重试</button>
+  <a class="link" id="blockAdmin">管理员入口</a>
+</div>
+
+<div id="toast" class="hidden"></div>
+<script>
+'use strict';
+/* ================= 常量 ================= */
+const APP_VERSION = '1.0.0';
+const DB_KEY = 'mcai_web_db_v1';
+const ADMIN_HASH_INIT = '1613cd3f66e58c5ca8efcdb2bdd2295528dc9c1084820ee3d96e9c8562f48ba5'; // sha256('mcai-admin-salt' + 初始管理密码)
+const ADMIN_SALT = 'mcai-admin-salt';
+const DEFAULT_PROMPT = [
+'你是「MC 模组 AI 工坊」里的资深《我的世界》模组开发工程师，精通 Java 版（Fabric / Forge / NeoForge，1.20.x~1.21.x）和基岩版（行为包 behavior_pack + 资源包 resource_pack，manifest.json 的 format_version 2，1.20.x 版本）模组开发。',
+'',
+'必须遵守的规则：',
+'1. 不要编造不存在的 API、类名或字段；不确定时明确说明，并给出保守可用的写法。',
+'2. 回答要完整可运行：不省略代码，不写“// 其余代码同上”之类省略。',
+'3. 每个要交付给用户的文件，必须用下面的格式单独输出（路径相对于模组根目录，不要以 / 开头）：',
+'```文件:相对路径',
+'完整文件内容',
+'```',
+'例如：',
+'```文件:src/main/resources/fabric.mod.json',
+'{ ... }',
+'```',
+'4. 基岩版行为包/资源包分别给出 manifest.json、pack_icon 说明（图片无法生成，写占位说明即可）、scripts（如果用到 @minecraft/server，注明需要的模块版本）等文件。',
+'5. Java 版按 Fabric 或 Forge 其中一种给出完整工程结构（build.gradle、gradle.properties、fabric.mod.json / mods.toml、主类、mixin 配置等），并在开头说明目标 MC 版本与加载器版本。',
+'6. 用中文回答；解释简洁，代码带必要注释。',
+'7. 用户要求“矫正/检查”时，逐个文件检查语法、导入、版本兼容与逻辑错误，然后按同样格式输出修正后的完整文件。',
+'8. 如果用户提供了图片识别结果、网页内容或上传的文本，要结合这些资料回答。',
+'9. 不要输出与任务无关的内容；不要声称你已经编译或测试过代码（你无法真正编译），可以说明需要注意的测试点。'
+].join('\n');
+const S = { busy: false, pendingLinks: [], pendingFiles: [], messages: [], adminUnlocked: false };
+const $ = id => document.getElementById(id);
+
+/* ================= 工具 ================= */
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+let toastTimer = null;
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 2800); }
+function fmtDate(ts) { if (!ts) return '-'; const d = new Date(ts + 8 * 3600e3); return d.toISOString().slice(0, 16).replace('T', ' '); }
+function shDate(ts) { return new Date((ts || Date.now()) + 8 * 3600e3).toISOString().slice(0, 10); }
+function randHex(n) { const a = new Uint8Array(n); (window.crypto || window.msCrypto).getRandomValues(a); return Array.from(a).map(x => x.toString(16).padStart(2, '0')).join(''); }
+
+/* 纯 JS SHA-256（file:// 下也可用） */
+function sha256Hex(str) {
+  const bytes = new TextEncoder().encode(str);
+  const K = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+  const l = bytes.length;
+  const total = (((l + 9 + 63) >> 6) << 6);
+  const pad = new Uint8Array(total); pad.set(bytes); pad[l] = 0x80;
+  const dv = new DataView(pad.buffer);
+  dv.setUint32(total - 4, (l * 8) >>> 0); dv.setUint32(total - 8, Math.floor(l / 0x20000000) >>> 0);
+  const W = new Uint32Array(64);
+  for (let off = 0; off < total; off += 64) {
+    for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4);
+    for (let i = 16; i < 64; i++) {
+      const x = W[i - 15], y = W[i - 2];
+      const s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3);
+      const s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+      W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+    }
+    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (let i = 0; i < 64; i++) {
+      const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+      const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+  return Array.from(H).map(x => x.toString(16).padStart(8, '0')).join('');
+}
+
+/* ================= 数据存储（localStorage） ================= */
+function defaultSettings() {
+  return {
+    systemPrompt: DEFAULT_PROMPT, checkinPoints: 20, charsPerPoint: 1000, streakBonus: 100, unlimitedDays: 30,
+    ai: { base: 'https://api.tokenrouter.com/v1', model: 'moonshotai/kimi-k3', key: 'sk-luFiSFKZ4sT2mhJBZJbhF18tVnPEbLGEkLKQbozARFVy9Bmf' },
+    vision: { base: '', model: '', key: '' },
+    maintenance: { on: false, message: '系统维护中，请稍后再试' },
+    adminHash: ADMIN_HASH_INIT
+  };
+}
+function seedDB() {
+  const db = { users: {}, chats: {}, session: null, settings: defaultSettings() };
+  const salt = 'mcai-666-salt';
+  db.users['u666'] = { id: 'u666', username: '666', email: 'adman666@163.com', salt, passHash: sha256Hex(salt + 'Adc147258'), points: 0, streak: 0, lastCheckin: '', unlimited: true, banned: false, createdAt: Date.now() };
+  return db;
+}
+function loadDB() {
+  try { const d = JSON.parse(localStorage.getItem(DB_KEY)); if (d && d.users && d.settings) { d.settings = Object.assign(defaultSettings(), d.settings); d.settings.ai = Object.assign(defaultSettings().ai, d.settings.ai || {}); d.settings.vision = Object.assign(defaultSettings().vision, d.settings.vision || {}); d.settings.maintenance = Object.assign({ on: false, message: '系统维护中，请稍后再试' }, d.settings.maintenance || {}); if (!d.chats) d.chats = {}; if (!d.users['u666']) { const s = 'mcai-666-salt'; d.users['u666'] = { id: 'u666', username: '666', email: 'adman666@163.com', salt: s, passHash: sha256Hex(s + 'Adc147258'), points: 0, streak: 0, lastCheckin: '', unlimited: true, banned: false, createdAt: Date.now() }; } return d; } } catch (e) {}
+  const db = seedDB(); localStorage.setItem(DB_KEY, JSON.stringify(db)); return db;
+}
+let DB = loadDB();
+function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(DB)); }
+function curUser() { return (DB.session && DB.users[DB.session]) || null; }
+
+/* ================= 人机验证 ================= */
+const cap = { login: '', reg: '' };
+function newCaptcha(which) {
+  const a = 1 + Math.floor(Math.random() * 9), b = 1 + Math.floor(Math.random() * 9);
+  let text, ans;
+  if (Math.random() < 0.5) { text = a + ' + ' + b + ' = ?'; ans = a + b; }
+  else { const x = Math.max(a, b), y = Math.min(a, b); text = x + ' - ' + y + ' = ?'; ans = x - y; }
+  cap[which] = String(ans);
+  drawCaptcha($(which === 'login' ? 'capLogin' : 'capReg'), text);
+}
+function drawCaptcha(cv, text) {
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = '#0d1117'; ctx.fillRect(0, 0, cv.width, cv.height);
+  for (let i = 0; i < 6; i++) { ctx.strokeStyle = 'hsla(' + Math.floor(Math.random() * 360) + ',60%,60%,.45)'; ctx.beginPath(); ctx.moveTo(Math.random() * cv.width, Math.random() * cv.height); ctx.lineTo(Math.random() * cv.width, Math.random() * cv.height); ctx.stroke(); }
+  for (let i = 0; i < 28; i++) { ctx.fillStyle = 'hsla(' + Math.floor(Math.random() * 360) + ',60%,70%,.5)'; ctx.fillRect(Math.random() * cv.width, Math.random() * cv.height, 2, 2); }
+  ctx.font = 'bold 20px ui-monospace, Consolas, monospace'; ctx.textBaseline = 'middle';
+  for (let i = 0; i < text.length; i++) {
+    ctx.save(); ctx.translate(10 + i * 16, cv.height / 2 + (Math.random() * 6 - 3)); ctx.rotate((Math.random() - 0.5) * 0.45);
+    ctx.fillStyle = 'hsl(' + Math.floor(Math.random() * 360) + ',70%,75%)'; ctx.fillText(text[i], 0, 0); ctx.restore();
+  }
+}
+function checkCaptcha(which) {
+  const el = $(which === 'login' ? 'lgCap' : 'rgCap');
+  const ok = el.value.trim() === cap[which];
+  if (!ok) { el.value = ''; newCaptcha(which); }
+  return ok;
+}
+$('capLogin').onclick = () => newCaptcha('login');
+$('capReg').onclick = () => newCaptcha('reg');
+
+/* ================= 视图切换 ================= */
+function showAuth() { $('authView').classList.remove('hidden'); $('appView').classList.add('hidden'); $('settingsView').classList.add('hidden'); $('adminView').classList.add('hidden'); $('blockView').classList.add('hidden'); newCaptcha('login'); newCaptcha('reg'); }
+function enterApp() {
+  const u = curUser(); if (!u) return showAuth();
+  if (DB.settings.maintenance.on && !S.adminUnlocked) { showBlock(); return; }
+  $('authView').classList.add('hidden'); $('adminView').classList.add('hidden'); $('blockView').classList.add('hidden'); $('appView').classList.remove('hidden');
+  S.messages = (DB.chats[u.id] || []).slice();
+  renderHeader(); renderChat();
+  if (!S.messages.length) { S.messages.push({ role: 'assistant', text: '你好！我是 MC 模组 AI 工坊。\n\n告诉我你要做什么模组（Java 版或基岩版、版本号、功能），我会直接写出完整文件，你可以点「打包下载 zip」，也可以让我帮你矫正代码。\n\n每天签到 +' + DB.settings.checkinPoints + ' 积分，做模组按输出大小扣积分（每 ' + DB.settings.charsPerPoint + ' 字符 1 积分，最少 1 积分）。', files: [], ts: Date.now() }); saveChats(); renderChat(); }
+}
+function showBlock() { const s = DB.settings.maintenance; $('blockText').textContent = s.message || '系统维护中，请稍后再试'; $('blockView').classList.remove('hidden'); $('appView').classList.add('hidden'); $('authView').classList.add('hidden'); }
+$('btnBlockReload').onclick = () => location.reload();
+$('blockAdmin').onclick = () => { $('blockView').classList.add('hidden'); openAdmin(); };
+
+function renderHeader() {
+  const u = curUser(); if (!u) return;
+  $('hPoints').textContent = '积分 ' + (u.unlimited ? '∞' : u.points);
+  $('hStreak').textContent = '连续 ' + (u.streak || 0) + ' 天';
+}
+function renderSettings() {
+  const u = curUser(); if (!u) return;
+  $('stUser').textContent = u.username;
+  $('stEmail').textContent = u.email || '（未填）';
+  $('stPoints').textContent = u.unlimited ? '∞（无限积分）' : u.points;
+  $('stStreak').textContent = (u.streak || 0) + ' 天';
+  $('stUnlimited').textContent = u.unlimited ? '已解锁（AI 不扣积分）' : ('连续签到 ' + DB.settings.unlimitedDays + ' 天解锁');
+  $('stCheckinHint').textContent = '每天签到 +' + DB.settings.checkinPoints + ' 积分；连续满 15 天额外 +' + DB.settings.streakBonus + '；连续满 ' + DB.settings.unlimitedDays + ' 天解锁无限积分。AI 做模组按输出大小扣积分：每 ' + DB.settings.charsPerPoint + ' 字符 1 积分（最少 1 积分）。';
+  const today = shDate();
+  $('btnCheckin').disabled = u.lastCheckin === today;
+  $('btnCheckin').textContent = u.lastCheckin === today ? '今日已签到（明天再来）' : ('签到（+' + DB.settings.checkinPoints + ' 积分）');
+}
+$('btnCheckin').onclick = () => {
+  const u = curUser(); if (!u) return;
+  const today = shDate();
+  if (u.lastCheckin === today) return toast('今天已经签到过了');
+  const y = shDate(Date.now() - 86400000);
+  u.streak = (u.lastCheckin === y) ? (u.streak || 0) + 1 : 1;
+  u.lastCheckin = today;
+  let gain = DB.settings.checkinPoints;
+  if (u.streak % 15 === 0) gain += DB.settings.streakBonus;
+  if (u.streak >= DB.settings.unlimitedDays) u.unlimited = true;
+  u.points += gain; saveDB();
+  toast('签到成功 +' + gain + ' 积分' + (u.unlimited ? '，已解锁无限积分！' : '，连续 ' + u.streak + ' 天'));
+  renderHeader(); renderSettings();
+};
+
+/* ================= 注册 / 登录 ================= */
+$('tabLogin').onclick = () => { $('tabLogin').classList.add('active'); $('tabReg').classList.remove('active'); $('loginForm').classList.remove('hidden'); $('regForm').classList.add('hidden'); $('authMsg').textContent = ''; newCaptcha('login'); };
+$('tabReg').onclick = () => { $('tabReg').classList.add('active'); $('tabLogin').classList.remove('active'); $('regForm').classList.remove('hidden'); $('loginForm').classList.add('hidden'); $('authMsg').textContent = ''; newCaptcha('reg'); };
+$('btnRegister').onclick = () => {
+  const m = $('authMsg'); m.className = 'msg';
+  if (!checkCaptcha('reg')) { m.textContent = '人机验证答案不对，请重新计算'; return; }
+  const uname = $('rgUser').value.trim(), email = $('rgEmail').value.trim(), pw = $('rgPass').value;
+  if (pw.length < 6) { m.textContent = '密码至少 6 位'; return; }
+  const users = Object.values(DB.users);
+  if (uname && users.some(u => u.username.toLowerCase() === uname.toLowerCase())) { m.textContent = '该用户名已被使用，换一个或留空'; return; }
+  if (email && users.some(u => u.email && u.email.toLowerCase() === email.toLowerCase())) { m.textContent = '该邮箱已被注册，换一个或留空'; return; }
+  let username = uname;
+  if (!username) { do { username = '玩家' + (1000 + Math.floor(Math.random() * 9000)); } while (users.some(u => u.username === username)); }
+  const salt = randHex(8);
+  const user = { id: 'u' + randHex(6), username, email, salt, passHash: sha256Hex(salt + pw), points: 0, streak: 0, lastCheckin: '', unlimited: false, banned: false, createdAt: Date.now() };
+  DB.users[user.id] = user; saveDB();
+  m.className = 'msg ok'; m.textContent = '注册成功！你的登录账号：' + username + '（用户名或邮箱都能登录）。请切到「登录」。';
+  $('lgAccount').value = username; $('rgPass').value = ''; $('rgCap').value = ''; newCaptcha('reg');
+};
+$('btnLogin').onclick = () => {
+  const m = $('authMsg'); m.className = 'msg';
+  if (!checkCaptcha('login')) { m.textContent = '人机验证答案不对，请重新计算'; return; }
+  const acc = $('lgAccount').value.trim(), pw = $('lgPass').value;
+  if (!acc) { m.textContent = '请输入用户名或邮箱'; return; }
+  const u = Object.values(DB.users).find(x => x.username.toLowerCase() === acc.toLowerCase() || (x.email && x.email.toLowerCase() === acc.toLowerCase()));
+  if (!u || u.passHash !== sha256Hex(u.salt + pw)) { m.textContent = '账号或密码错误'; return; }
+  if (u.banned) { m.textContent = '该账号已被封禁'; return; }
+  DB.session = u.id; saveDB(); m.textContent = ''; $('lgPass').value = ''; $('lgCap').value = ''; newCaptcha('login');
+  S.adminUnlocked = false; enterApp();
+};
+$('btnLogout').onclick = () => { DB.session = null; saveDB(); $('settingsView').classList.add('hidden'); showAuth(); };
+$('btnDelete').onclick = () => {
+  const u = curUser(); if (!u) return;
+  const pw = $('delPass').value;
+  if (u.passHash !== sha256Hex(u.salt + pw)) return toast('密码错误');
+  if (!confirm('确定注销账号？数据不可恢复。')) return;
+  delete DB.users[u.id]; delete DB.chats[u.id]; DB.session = null; saveDB();
+  $('delPass').value = ''; $('settingsView').classList.add('hidden'); toast('账号已注销'); showAuth();
+};
+$('btnSettings').onclick = () => { $('settingsView').classList.remove('hidden'); renderSettings(); };
+$('btnCloseSettings').onclick = () => $('settingsView').classList.add('hidden');
+
+/* ================= 聊天 ================= */
+const FILE_RE = /```[^\n]*?(?:文件|file)\s*[:：]\s*([^\s`]+)\r?\n([\s\S]*?)```|```([A-Za-z0-9_\-./]+\.[A-Za-z0-9]{1,8})[ \t]*\r?\n([\s\S]*?)```/g;
+function extractFiles(text) {
+  const files = []; let out = ''; let last = 0; let m;
+  FILE_RE.lastIndex = 0;
+  while ((m = FILE_RE.exec(text))) {
+    out += text.slice(last, m.index);
+    const p = m[1] || m[3];
+    let c = m[2] !== undefined ? m[2] : m[4];
+    c = c.replace(/\r\n/g, '\n'); if (c.endsWith('\n')) c = c.slice(0, -1);
+    files.push({ path: p.replace(/^\.?\//, ''), content: c });
+    out += '\n'; last = m.index + m[0].length;
+  }
+  out += text.slice(last);
+  return { text: out, files };
+}
+function mdInline(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\n/g, '<br>'); }
+function md(text) {
+  const parts = text.split(/```([\w-]*)\r?\n?([\s\S]*?)```/g);
+  let html = '';
+  for (let i = 0; i < parts.length; i++) {
+    if (i % 3 === 0) html += mdInline(parts[i]);
+    else if (i % 3 === 2) html += '<pre>' + esc(parts[i]) + '</pre>';
+  }
+  return html;
+}
+function saveChats() {
+  const u = curUser(); if (!u) return;
+  DB.chats[u.id] = S.messages.slice(-10);
+  try { saveDB(); } catch (e) {
+    DB.chats[u.id] = S.messages.slice(-10).map(m => m.files && m.files.length ? Object.assign({}, m, { files: m.files.map(f => ({ path: f.path, content: '' })) }) : m);
+    try { saveDB(); } catch (e2) {}
+  }
+}
+function renderChat() {
+  const box = $('chatList'); let html = '';
+  S.messages.forEach((m, idx) => {
+    if (m.role === 'user') { html += '<div class="m user"><div class="who">我</div>' + mdInline(m.content) + '</div>'; return; }
+    const files = m.files || [];
+    html += '<div class="m ai"><div class="who">MC 模组 AI</div>' + md(m.text !== undefined ? m.text : m.content);
+    if (files.length) {
+      html += '<div class="filebox">';
+      files.forEach(f => { html += '<div class="fileitem"><span>📄 ' + esc(f.path) + '</span><span>' + (f.content || '').length + ' 字符</span></div>'; });
+      html += '<div class="fileacts"><button class="btn small" onclick="packAndDownload(' + idx + ')">📦 打包下载 zip</button><button class="btn small" onclick="fixFiles(' + idx + ')">🔧 让 AI 矫正</button></div></div>';
+    }
+    if (m.cost) html += '<div class="cost">本次消耗 ' + m.cost + ' 积分' + (m.unlimited ? '（无限积分，未扣除）' : '') + '</div>';
+    html += '</div>';
+  });
+  if (S.busy) html += '<div class="typing">AI 正在编写代码，请稍候…</div>';
+  box.innerHTML = html; box.scrollTop = box.scrollHeight;
+}
+/* ---- ZIP（store 模式，纯 JS 生成，可被 unzip 识别） ---- */
+const CRC_TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function safeZipPath(p) { return String(p).replace(/\\/g, '/').replace(/^\/+/, '').split('/').filter(s => s && s !== '.' && s !== '..').join('/').slice(0, 200) || 'file.txt'; }
+function makeZipParts(files) {
+  const enc = new TextEncoder(); const parts = []; const central = []; let offset = 0;
+  const d = new Date();
+  const dosTime = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF;
+  const dosDate = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+  for (const f of files) {
+    const name = enc.encode(safeZipPath(f.path)); const data = enc.encode(String(f.content || '')); const crc = crc32(data);
+    const lh = new Uint8Array(30); const dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true); dv.setUint16(8, 0, true); dv.setUint16(10, dosTime, true); dv.setUint16(12, dosDate, true);
+    dv.setUint32(14, crc, true); dv.setUint32(18, data.length, true); dv.setUint32(22, data.length, true); dv.setUint16(26, name.length, true); dv.setUint16(28, 0, true);
+    parts.push(lh, name, data);
+    const ch = new Uint8Array(46); const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true); cv.setUint16(10, 0, true); cv.setUint16(12, dosTime, true); cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true); cv.setUint16(28, name.length, true); cv.setUint32(42, offset, true);
+    central.push(ch, name);
+    offset += lh.length + name.length + data.length;
+  }
+  const csize = central.reduce((s, x) => s + x.length, 0);
+  const eocd = new Uint8Array(22); const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true); ev.setUint32(12, csize, true); ev.setUint32(16, offset, true);
+  return parts.concat(central, [eocd]);
+}
+window.packAndDownload = (idx) => {
+  const m = S.messages[idx]; if (!m || !m.files || !m.files.length) return;
+  const blob = new Blob(makeZipParts(m.files), { type: 'application/zip' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'mc-mod.zip'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  toast('已开始下载 mc-mod.zip（' + m.files.length + ' 个文件）');
+};
+window.fixFiles = (idx) => {
+  const m = S.messages[idx]; if (!m || !m.files || !m.files.length) return;
+  const content = m.files.map(f => '```文件:' + f.path + '\n' + f.content + '\n```').join('\n\n');
+  sendMessage('请检查并矫正下面这些文件中的错误（语法、导入、版本兼容、逻辑问题），然后按同样的「文件:路径」格式输出修正后的完整文件：\n\n' + content);
+};
+
+/* ---- AI 调用 ---- */
+function aiErrorText(status, j) {
+  const msg = (j && j.error && (j.error.message || j.error.code)) || ('HTTP ' + status);
+  if (/insufficient balance|insufficient_user_quota/i.test(msg)) return 'AI 账户余额不足：请管理员到 tokenrouter 后台充值后再试';
+  if (/model_access_denied|does not have access/i.test(msg)) return '当前 Key 无权调用该模型：请管理员检查后台的模型名（需全小写 moonshotai/kimi-k3）或到中转站允许该模型';
+  if (/invalid.*api.*key|authentication/i.test(msg)) return 'API Key 无效：请管理员在后台重新填写 Key';
+  if (/model.*not.*(found|exist)|unknown model/i.test(msg)) return '模型不存在：请管理员检查后台的模型名';
+  return 'AI 接口返回错误：' + msg;
+}
+async function callAI(messages) {
+  const ai = DB.settings.ai;
+  const base = String(ai.base || '').replace(/\/+$/, '');
+  if (!base) return { error: '管理员未配置 AI 接口地址（首页 → 管理后台 → AI 接口设置）' };
+  if (!ai.key) return { error: '管理员未配置 AI Key（首页 → 管理后台 → AI 接口设置）' };
+  let res;
+  try {
+    res = await fetch(base + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + ai.key }, body: JSON.stringify({ model: ai.model, messages, max_tokens: 8000, temperature: 0.2 }) });
+  } catch (e) {
+    return { error: 'AI 接口请求失败（跨域被拒或网络问题）。浏览器直连 tokenrouter 会被拒（403），请管理员在后台把「AI 接口地址」改成 Cloudflare Worker 代理地址（部署代码见说明文档）。' };
+  }
+  let j = null; try { j = await res.json(); } catch (e) {}
+  if (!res.ok || !j) {
+    if (res.status === 403 || res.status === 0) return { error: 'AI 接口拒绝访问（403）。tokenrouter 不允许网页直接调用，请管理员在后台把「AI 接口地址」改成 Cloudflare Worker 代理地址。' };
+    return { error: aiErrorText(res.status, j) };
+  }
+  const reply = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
+  if (!reply) return { error: aiErrorText(res.status, j) };
+  return { reply };
+}
+async function fetchLink(raw) {
+  let u; try { u = new URL(String(raw).trim()); } catch (e) { return '【链接无效】' + raw; }
+  if (!/^https?:$/.test(u.protocol)) return '【仅支持 http/https 链接】' + raw;
+  try {
+    const r = await fetch(u.href, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+    const text = await r.text();
+    const title = ((text.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').replace(/\s+/g, ' ').trim();
+    const plain = text.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 6000);
+    return '【网页链接】' + raw + '\n标题：' + title + '\n内容：' + plain;
+  } catch (e) {
+    return '【网页链接读取失败（浏览器跨域限制）】' + raw + '。请把网页里的关键文字直接复制粘贴到对话框里。';
+  }
+}
+async function describeImage(f) {
+  const v = DB.settings.vision;
+  if (v.base && v.model && v.key) {
+    try {
+      const r = await fetch(String(v.base).replace(/\/+$/, '') + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + v.key }, body: JSON.stringify({ model: v.model, max_tokens: 800, messages: [{ role: 'user', content: [{ type: 'text', text: '请用中文详细描述这张图片的内容，尤其是与《我的世界》模组开发相关的界面、报错信息、代码或素材细节。' }, { type: 'image_url', image_url: { url: f.dataUrl } }] }] }) });
+      const j = await r.json();
+      const d = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+      if (d) return '【用户上传的图片 ' + f.name + ' 的识别结果】\n' + d;
+    } catch (e) {}
+    return '【用户上传了图片 ' + f.name + '，视觉模型调用失败（可能跨域被拒或配置有误），无法识别图片内容。】';
+  }
+  return '【用户上传了图片 ' + f.name + '，但后台未配置视觉模型，无法识别图片内容。请告诉用户：可以用文字描述图片内容，或请管理员在后台配置视觉模型。】';
+}
+
+async function sendMessage(text) {
+  if (S.busy) return;
+  const u = curUser(); if (!u) return;
+  if (DB.settings.maintenance.on && !S.adminUnlocked) { showBlock(); return; }
+  text = String(text || '').trim();
+  const links = S.pendingLinks.slice(), files = S.pendingFiles.slice();
+  if (!text && !links.length && !files.length) return;
+  if (!u.unlimited && u.points < 1) { toast('积分不足，请先到设置里签到（每天 +' + DB.settings.checkinPoints + ' 积分）'); return; }
+  if (!text) text = '请查看我提供的资料并回答。';
+  let shown = text;
+  if (links.length) shown += '\n🔗 ' + links.join('\n🔗 ');
+  if (files.length) shown += '\n📎 ' + files.map(f => f.name).join('、');
+  S.messages.push({ role: 'user', content: shown, ts: Date.now() });
+  S.pendingLinks = []; S.pendingFiles = []; renderChips(); $('input').value = ''; autoGrow();
+  S.busy = true; saveChats(); renderChat();
+  let extra = '';
+  for (const l of links) extra += (await fetchLink(l)) + '\n\n';
+  for (const f of files) extra += (f.type === 'image' ? await describeImage(f) : ('【用户上传了视频 ' + f.name + '，当前无法解析视频画面，只能作为附件】')) + '\n\n';
+  const hist = S.messages.filter(m => m.role === 'user' || m.role === 'assistant').slice(-12).map(m => ({ role: m.role, content: m.role === 'assistant' ? (m.text !== undefined ? m.text : m.content) : m.content }));
+  if (extra.trim()) { const lastU = hist[hist.length - 1]; if (lastU && lastU.role === 'user') lastU.content = extra + '\n' + lastU.content; else hist.push({ role: 'user', content: extra }); }
+  const r = await callAI([{ role: 'system', content: DB.settings.systemPrompt }].concat(hist));
+  S.busy = false;
+  if (r.error) { S.messages.push({ role: 'assistant', text: '⚠️ ' + r.error, content: r.error, files: [], ts: Date.now() }); saveChats(); renderChat(); return; }
+  const ex = extractFiles(r.reply);
+  const cost = Math.max(1, Math.ceil((r.reply || '').length / DB.settings.charsPerPoint));
+  if (!u.unlimited) u.points = Math.max(0, u.points - cost);
+  S.messages.push({ role: 'assistant', text: ex.text.trim() || '（文件已生成，请打包下载）', content: r.reply, files: ex.files, cost, unlimited: u.unlimited, ts: Date.now() });
+  saveChats(); renderHeader(); renderSettings(); renderChat();
+  toast(u.unlimited ? '完成（无限积分，未扣积分）' : ('完成，消耗 ' + cost + ' 积分，剩余 ' + u.points));
+}
+
+/* ---- 输入区 ---- */
+function autoGrow() { const t = $('input'); t.style.height = 'auto'; t.style.height = Math.min(120, t.scrollHeight) + 'px'; }
+$('input').addEventListener('input', autoGrow);
+$('input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendMessage($('input').value); } });
+$('btnSend').onclick = () => sendMessage($('input').value);
+$('btnLink').onclick = () => { const v = prompt('输入网址（http/https）：'); if (!v) return; if (!/^https?:\/\//i.test(v.trim())) { toast('请输入 http:// 或 https:// 开头的网址'); return; } S.pendingLinks.push(v.trim()); renderChips(); };
+$('btnImg').onclick = () => $('fileImg').click();
+$('btnVid').onclick = () => $('fileVid').click();
+function handleFiles(fileList, type) {
+  Array.from(fileList).forEach(f => {
+    if (f.size > 8 * 1024 * 1024) { toast(f.name + ' 超过 8MB，无法上传'); return; }
+    if (type === 'image') {
+      const rd = new FileReader();
+      rd.onload = () => { S.pendingFiles.push({ type: 'image', name: f.name, dataUrl: rd.result }); renderChips(); if (!(DB.settings.vision.base && DB.settings.vision.key)) toast('提示：后台未配置视觉模型，AI 无法读取图片内容'); };
+      rd.readAsDataURL(f);
+    } else { S.pendingFiles.push({ type: 'video', name: f.name }); renderChips(); }
+  });
+}
+$('fileImg').onchange = e => { handleFiles(e.target.files, 'image'); e.target.value = ''; };
+$('fileVid').onchange = e => { handleFiles(e.target.files, 'video'); e.target.value = ''; };
+function renderChips() {
+  const el = $('chips');
+  if (!S.pendingLinks.length && !S.pendingFiles.length) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+  el.classList.remove('hidden');
+  let h = '';
+  S.pendingLinks.forEach((l, i) => { h += '<span class="chip"><b>🔗 ' + esc(l) + '</b><i onclick="removeLink(' + i + ')">×</i></span>'; });
+  S.pendingFiles.forEach((f, i) => { h += '<span class="chip"><b>' + (f.type === 'image' ? '🖼️ ' : '🎬 ') + esc(f.name) + '</b><i onclick="removeFile(' + i + ')">×</i></span>'; });
+  el.innerHTML = h;
+}
+window.removeLink = i => { S.pendingLinks.splice(i, 1); renderChips(); };
+window.removeFile = i => { S.pendingFiles.splice(i, 1); renderChips(); };
+
+/* ================= 管理后台 ================= */
+function openAdmin() { $('authView').classList.add('hidden'); $('appView').classList.add('hidden'); $('settingsView').classList.add('hidden'); $('blockView').classList.add('hidden'); $('adminView').classList.remove('hidden'); $('admPass').value = ''; $('admMsg').textContent = ''; if (S.adminUnlocked) showAdminPanel(); }
+$('toAdmin').onclick = openAdmin;
+$('btnAdminBack').onclick = () => { $('adminView').classList.add('hidden'); if (curUser()) enterApp(); else showAuth(); };
+$('btnAdmLogin').onclick = () => {
+  const h = sha256Hex(ADMIN_SALT + $('admPass').value);
+  if (h !== DB.settings.adminHash) { $('admMsg').textContent = '管理密码错误'; return; }
+  S.adminUnlocked = true; $('admMsg').textContent = ''; showAdminPanel();
+};
+function showAdminPanel() { $('adminLogin').classList.add('hidden'); $('adminPanel').classList.remove('hidden'); loadAdminSettings(); renderAdminUsers(); }
+function renderAdminUsers() {
+  const el = $('admUsers');
+  const list = Object.values(DB.users).sort((a, b) => b.createdAt - a.createdAt);
+  if (!list.length) { el.innerHTML = '<div class="hint">暂无用户</div>'; return; }
+  el.innerHTML = list.map(u =>
+    '<div class="adminrow"><div><b>' + esc(u.username) + '</b> <span style="color:#8b949e">' + esc(u.email || '（无邮箱）') + '</span><br><span style="color:#8b949e">积分 ' + (u.unlimited ? '∞' : u.points) + ' · 连续 ' + (u.streak || 0) + ' 天 · 注册 ' + fmtDate(u.createdAt) + (u.banned ? ' · <span style="color:#ff7b72">已封禁</span>' : '') + '</span></div>' +
+    '<button class="btn small" onclick="adjPoints(\'' + u.id + '\')">改积分</button>' +
+    '<button class="btn small" onclick="toggleUnlimited(\'' + u.id + '\')">' + (u.unlimited ? '取消无限' : '设无限') + '</button>' +
+    '<button class="btn small ' + (u.banned ? '' : 'danger') + '" onclick="toggleBan(\'' + u.id + '\')">' + (u.banned ? '解封' : '封禁') + '</button></div>').join('');
+}
+window.adjPoints = (id) => {
+  const u = DB.users[id]; if (!u) return;
+  const v = prompt('输入积分变动值（正数加，负数减）：', '20'); if (v === null) return;
+  u.points = Math.max(0, u.points + Math.floor(Number(v) || 0)); saveDB(); renderAdminUsers(); toast('已修改，当前积分 ' + u.points);
+};
+window.toggleUnlimited = (id) => { const u = DB.users[id]; if (!u) return; u.unlimited = !u.unlimited; saveDB(); renderAdminUsers(); };
+window.toggleBan = (id) => { const u = DB.users[id]; if (!u) return; u.banned = !u.banned; saveDB(); renderAdminUsers(); };
+$('btnRefreshUsers').onclick = renderAdminUsers;
+function loadAdminSettings() {
+  const s = DB.settings;
+  $('admPrompt').value = s.systemPrompt;
+  $('admCheckin').value = s.checkinPoints; $('admChars').value = s.charsPerPoint; $('admBonus').value = s.streakBonus; $('admInfDays').value = s.unlimitedDays;
+  $('admAiBase').value = s.ai.base; $('admAiModel').value = s.ai.model; $('admAiKey').value = ''; $('admAiKey').placeholder = s.ai.key ? '已配置（留空不修改）' : '未配置';
+  $('admVisBase').value = s.vision.base; $('admVisModel').value = s.vision.model; $('admVisKey').value = ''; $('admVisKey').placeholder = s.vision.key ? '已配置（留空不修改）' : '未配置';
+  $('admMaintOn').value = s.maintenance.on ? '1' : '0'; $('admMaintMsg').value = s.maintenance.message || '';
+}
+$('btnSavePrompt').onclick = () => { if (!$('admPrompt').value.trim()) return toast('提示词不能为空'); DB.settings.systemPrompt = $('admPrompt').value; saveDB(); toast('提示词已保存，立即生效'); };
+$('btnSaveParams').onclick = () => {
+  const s = DB.settings;
+  s.checkinPoints = Math.max(0, Math.floor(Number($('admCheckin').value) || 0));
+  s.charsPerPoint = Math.max(100, Math.floor(Number($('admChars').value) || 1000));
+  s.streakBonus = Math.max(0, Math.floor(Number($('admBonus').value) || 0));
+  s.unlimitedDays = Math.max(1, Math.floor(Number($('admInfDays').value) || 30));
+  saveDB(); $('admParamsMsg').textContent = '已保存'; toast('积分参数已保存'); loadAdminSettings();
+};
+$('btnSaveAi').onclick = () => {
+  const s = DB.settings;
+  s.ai.base = $('admAiBase').value.trim(); s.ai.model = $('admAiModel').value.trim();
+  if ($('admAiKey').value.trim()) s.ai.key = $('admAiKey').value.trim();
+  s.vision.base = $('admVisBase').value.trim(); s.vision.model = $('admVisModel').value.trim();
+  if ($('admVisKey').value.trim()) s.vision.key = $('admVisKey').value.trim();
+  saveDB(); toast('AI 设置已保存'); loadAdminSettings();
+};
+$('btnMaint').onclick = () => { DB.settings.maintenance = { on: $('admMaintOn').value === '1', message: $('admMaintMsg').value.trim() || '系统维护中，请稍后再试' }; saveDB(); toast(DB.settings.maintenance.on ? '已开启维护模式（本机）' : '已关闭维护模式'); };
+$('btnChangePw').onclick = () => {
+  const v = $('admNewPw').value;
+  if (v.length < 8) return toast('新密码至少 8 位');
+  DB.settings.adminHash = sha256Hex(ADMIN_SALT + v); saveDB(); $('admNewPw').value = ''; toast('管理密码已修改');
+};
+$('btnExport').onclick = () => {
+  const blob = new Blob([JSON.stringify(DB)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mcai-backup-' + shDate() + '.json'; document.body.appendChild(a); a.click(); a.remove();
+  toast('已导出备份');
+};
+$('btnImport').onclick = () => $('importFile').click();
+$('importFile').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const d = JSON.parse(rd.result);
+      if (!d || !d.users || !d.settings) throw new Error('格式不对');
+      if (!confirm('导入会覆盖当前所有数据（用户、积分、聊天），确定？')) return;
+      DB = d; saveDB(); toast('导入成功，即将刷新'); setTimeout(() => location.reload(), 600);
+    } catch (err) { toast('导入失败：' + err.message); }
+  };
+  rd.readAsText(f); e.target.value = '';
+};
+
+/* ================= 启动 ================= */
+(function init() {
+  newCaptcha('login'); newCaptcha('reg');
+  if (DB.session && DB.users[DB.session]) enterApp(); else showAuth();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && curUser()) renderSettings(); });
+})();
+</script>
+</body>
+</html>
